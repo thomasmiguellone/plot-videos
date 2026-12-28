@@ -1,0 +1,11 @@
+<!doctype html><meta charset=utf-8><style>@font-face{font-family:'Bowlby One';src:url(bowlby.woff2)}html,body{margin:0;background:#000}svg{display:block}</style><div id=r></div><script src=data.js></script><script src=lib.js></script><script src=cenas.js></script><script>
+const root=document.getElementById('r');let grain='';for(let i=0;i<900;i++){const x=(i*7919)%1080,y=(i*104729)%1920;grain+=`M${x} ${y}h${1+i%4}v${1+i%3}h-3z`}
+const TR=.2;
+function one(i,t){const[f,a,b]=SC[i];return f(t,a,b)}
+window.draw=t=>{let i=0;while(i<SC.length-1&&t>=SC[i+1][1])i++;const a=SC[i][1],k=eo((t-a)/TR);let s='';
+ if(i>0&&k<1){s+=one(i-1,t);const v=i%3,W=1080,H=1920;const p=v==0?`M${lp(1400,-320,k)} 0 L2000 0 L2000 1920 L${lp(1080,-640,k)} 1920Z`:v==1?`M0 ${lp(2100,-200,k)} L1080 ${lp(1920,-400,k)} L1080 2000 L0 2000Z`:`M-900 0 L${lp(-320,1400,k)} 0 L${lp(-640,1080,k)} 1920 L-900 1920Z`;s+=`<clipPath id="cp"><path d="${p}"/></clipPath><g clip-path="url(#cp)">${one(i,t)}</g>`}else s=one(i,t);
+ s+=`<path d="${grain}" fill="#fff" opacity=".10"/><path d="${grain}" fill="#000" opacity=".16" transform="translate(37 61)"/>`;
+ s+=g(540,232,1,R(-330,-36,660,74,RD,8,`stroke="${NT}" stroke-width="6"`)+T(0,16,window.CHIP||'',{z:32,c:WH}));
+ const c=D.caps.find(c=>t>=c[0]-.03&&t<c[1]-.03);if(c){const q=lp(.86,1,eo((t-c[0]+.03)/.12)),z=c[2].length>14?82:94;s+=g(530,1330,q,T(0,0,c[2],{z,c:WH,st:'#000',sw:22}))}
+ root.innerHTML=`<svg width="1080" height="1920" viewBox="0 0 1080 1920"><defs><clipPath id="mc"><circle r="119"/></clipPath></defs>${s}</svg>`};
+</script>
